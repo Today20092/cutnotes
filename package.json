@@ -74,5 +74,9 @@
     "node-linux-x64": "24.22.3",
     "node-win-x64": "24.22.3"
   },
-  "trustedDependencies": []
+  "trustedDependencies": [],
+  "overrides": {
+    "cross-spawn": "^7.1.0",
+    "ws": "^8.23.0"
+  }
 }

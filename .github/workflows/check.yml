@@ -7,8 +7,37 @@ on:
   # Run by dependabot-auto-merge.yml on main after a bot merge, which creates no push event.
   workflow_dispatch:
 
+permissions:
+  contents: read
+  pull-requests: read
+
+# A new push to a PR cancels its older run; main keeps every run.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      code: ${{ github.event_name != 'pull_request' || steps.filter.outputs.code == 'true' }}
+    steps:
+      - uses: dorny/paths-filter@v3
+        if: github.event_name == 'pull_request'
+        id: filter
+        with:
+          predicate-quantifier: every
+          filters: |
+            code:
+              - '**'
+              - '!**/*.md'
+              - '!.claude/**'
+              - '!docs/**'
+              - '!research/**'
+
   checks:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -26,7 +55,8 @@ jobs:
       - run: git diff --exit-code src/routeTree.gen.ts
 
   browser:
-    if: github.ref == 'refs/heads/main' || github.base_ref == 'main'
+    needs: changes
+    if: needs.changes.outputs.code == 'true' && (github.ref == 'refs/heads/main' || github.base_ref == 'main')
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -52,18 +82,8 @@ jobs:
 
   check:
     if: always()
-    needs: [checks, browser]
+    needs: [changes, checks, browser]
     runs-on: ubuntu-latest
     steps:
-      - name: Require all applicable checks
-        env:
-          CHECKS_RESULT: ${{ needs.checks.result }}
-          BROWSER_RESULT: ${{ needs.browser.result }}
-          BROWSER_REQUIRED: ${{ github.ref == 'refs/heads/main' || github.base_ref == 'main' }}
-        run: |
-          test "$CHECKS_RESULT" = success
-          if [ "$BROWSER_REQUIRED" = true ]; then
-            test "$BROWSER_RESULT" = success
-          else
-            test "$BROWSER_RESULT" = skipped
-          fi
+      - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1

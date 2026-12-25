@@ -5,14 +5,14 @@ Self-hosted video review for small production teams. TanStack Start on Cloudflar
 - `src/routes/`: pages. `src/server/`: server logic. `src/components/`: UI. `src/auth/`: Clerk wiring.
 - `migrations/`: D1 migrations. `scripts/`: setup and Node launcher.
 - `test/seam1/`: Seam 1, Vitest in the Workers runtime with local D1. `e2e/`: Seam 2, Playwright. `test/player/` and `test/setup/`: `bun test`.
-- Setup, `.dev.vars` and the dev server: see `README.md` (Development). Self-hosting: `docs/setup.md`.
+- Setup, `.dev.vars` and the dev server: see `docs/development.md`. Self-hosting: `docs/setup.md`.
 
 ## Boundaries
 
 - Run tools through `bun run <script>`, not `vite`, `vitest` or `playwright` directly: the scripts launch them with the pinned Node via `scripts/node.ts`.
 - Never commit or print values from `.dev.vars` (git-ignored; Clerk and Mux keys).
 - Never hand-edit `src/routeTree.gen.ts`: TanStack Router regenerates it.
-- Do not upgrade the Cloudflare tools (`wrangler`, `workerd`, the Vite and Vitest plugins) without reading the `workerd` pin note in `README.md`.
+- Do not upgrade the Cloudflare tools (`wrangler`, `workerd`, the Vite and Vitest plugins) without reading the `workerd` pin note in `docs/development.md`.
 
 Before starting branch work, integrating changes, promoting a release or removing a worktree, read [the Git workflow](docs/branch-workflow.md). Use a scoped branch and worktree for each agent task.
 

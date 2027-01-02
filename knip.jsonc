@@ -19,7 +19,6 @@
   "ignore": ["src/components/ui/**"],
   "ignoreDependencies": [
     // Pinned next to vitest so every package resolves one version.
-    "@vitest/runner",
     "@vitest/snapshot",
   ],
   // The local preview needs ffmpeg on PATH.

@@ -57,8 +57,7 @@
     "@types/react": "19",
     "@types/react-dom": "19",
     "@vitejs/plugin-react": "6.3.1",
-    "@vitest/runner": "4.1.12",
-    "@vitest/snapshot": "4.1.12",
+    "@vitest/snapshot": "5.1.1",
     "drizzle-kit": "0.31.11",
     "knip": "6.56.2",
     "oxfmt": "0.83.0",
@@ -67,7 +66,7 @@
     "tailwindcss": "4",
     "typescript": "7.1.2",
     "vite": "8.4.4",
-    "vitest": "4.1.12",
+    "vitest": "5.1.1",
     "wrangler": "4.154.0"
   },
   "optionalDependencies": {
